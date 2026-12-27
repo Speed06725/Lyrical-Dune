@@ -142,3 +142,73 @@ select option { background: #1c1c1e; color: var(--foreground); }
 *::-webkit-scrollbar {
   display: none;
 }
+
+/* ---------- Phone layout (desktop is unaffected) ---------- */
+@media (max-width: 899px), (pointer: coarse) and (max-height: 500px) {
+  body {
+    --t: env(safe-area-inset-top, 0px);
+    --b: env(safe-area-inset-bottom, 0px);
+    --l: max(12px, env(safe-area-inset-left, 0px));
+    --r: max(12px, env(safe-area-inset-right, 0px));
+  }
+  header.fixed { padding: calc(var(--t) + 8px) var(--r) 0 var(--l) !important; gap: 8px !important; }
+  header > div:first-child,
+  header > div:last-child { width: auto !important; gap: 6px !important; }
+  header > div:first-child > button:first-child > span { display: none; }
+  header > div:nth-child(2) { width: auto !important; min-width: 0; }
+  header input { font-size: 16px !important; min-width: 0; } /* stops iPhone zooming in */
+  header kbd,
+  [aria-label="Enlarge video"],
+  [aria-label="Shrink video"],
+  [aria-label="Full screen"] { display: none !important; }
+
+  main.fixed { left: var(--l) !important; }
+  main > .overflow-y-auto { padding-bottom: 16px !important; }
+
+  div:has(> .glass > [title="Playing via YouTube"]) { translate: 0 0 !important; }
+  footer.fixed { left: var(--l) !important; right: var(--r) !important; bottom: calc(var(--b) + 8px) !important; }
+  footer > .glass { height: auto !important; border-radius: 22px !important; }
+  footer > .glass > :last-child { display: none !important; } /* volume: use the phone's buttons */
+  footer .range { height: 8px; }
+  footer .range::-webkit-slider-thumb { opacity: 1; width: 16px; height: 16px; margin-top: -4px; }
+}
+
+@media (max-width: 899px) and (orientation: portrait) {
+  header.fixed { flex-wrap: wrap; }
+  header > div:nth-child(2) { order: 3; flex: 0 0 100%; }
+  header > div:last-child { margin-left: auto; }
+  main.fixed { top: calc(env(safe-area-inset-top, 0px) + 112px) !important; right: var(--r) !important; }
+  main.fixed[class*="bottom-[120px]"] { bottom: calc(var(--b) + 432px) !important; }
+  footer > .glass { flex-wrap: wrap; justify-content: center; gap: 4px 10px !important; padding: 8px 12px !important; }
+  footer > .glass > :nth-child(1),
+  footer > .glass > :nth-child(3) { width: 100% !important; flex: 0 0 100% !important; }
+  footer > .glass > :nth-child(2) { width: 100%; justify-content: center; }
+  div:has(> .glass > [title="Playing via YouTube"]) {
+    left: var(--l); right: var(--r) !important; align-items: center !important;
+    bottom: calc(var(--b) + 210px) !important;
+  }
+  [title="Playing via YouTube"] { width: min(356px, calc(100vw - 40px)) !important; height: 200px !important; }
+  /* results and queue stop above the video, which must stay uncovered */
+  header .glass.absolute { max-height: max(200px, calc(100dvh - 560px)) !important; }
+  header .glass.fixed {
+    top: calc(env(safe-area-inset-top, 0px) + 112px) !important;
+    left: var(--l); right: var(--r) !important; width: auto !important;
+    max-height: max(200px, calc(100dvh - 560px)) !important;
+  }
+}
+
+@media (pointer: coarse) and (max-height: 500px) and (orientation: landscape) {
+  main.fixed { top: calc(env(safe-area-inset-top, 0px) + 60px) !important; right: var(--r) !important; bottom: calc(var(--b) + 76px) !important; }
+  main.fixed[class*="bottom-[120px]"] { right: calc(var(--r) + 224px) !important; }
+  footer > .glass { gap: 8px !important; padding: 4px 10px !important; min-height: 60px; }
+  footer > .glass > :nth-child(1),
+  footer .tabular-nums > span { display: none !important; }
+  div:has(> .glass > [title="Playing via YouTube"]) { right: var(--r) !important; bottom: calc(var(--b) + 76px) !important; }
+  [title="Playing via YouTube"] { width: 200px !important; height: 200px !important; }
+  header .glass.absolute { right: 90px !important; max-height: calc(100dvh - 140px) !important; }
+  header .glass.fixed {
+    top: calc(env(safe-area-inset-top, 0px) + 60px) !important;
+    left: var(--l); right: calc(var(--r) + 224px) !important; width: auto !important;
+    max-height: calc(100dvh - 140px) !important;
+  }
+}
