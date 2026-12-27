@@ -257,3 +257,74 @@ select option { background: #1c1c1e; color: var(--foreground); }
   html[data-idle] main.fixed[class] { bottom: calc(var(--b) + 8px) !important; }
   html[data-idle] div:has(> .glass > [title="Playing via YouTube"]) { bottom: calc(var(--b) + 8px) !important; }
 }
+
+/* ---------- Touch screens: behave like an app (no page drag, bounce or zoom) ---------- */
+@media (pointer: coarse) {
+  html:has(header.fixed),
+  body:has(header.fixed) { overflow: hidden; overscroll-behavior: none; height: 100%; }
+  body:has(header.fixed) { position: fixed; inset: 0; width: 100%; }
+  body:has(header.fixed) * { touch-action: pan-x pan-y; -webkit-touch-callout: none; }
+  .overflow-y-auto { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .overflow-x-auto { overscroll-behavior-x: contain; }
+  header, footer, main { -webkit-user-select: none; user-select: none; }
+  header input { -webkit-user-select: text; user-select: text; }
+  body:has(header.fixed) .range { touch-action: none; }
+}
+
+/* ---------- Phone fixes ---------- */
+@media (max-width: 899px), (pointer: coarse) and (max-height: 500px) {
+  /* settings on Home, full screen on the lyrics screen */
+  .ls-full { display: none; }
+  body:has(footer > .glass):not(:has(main > .overflow-y-auto)) .ls-full,
+  html[data-full] .ls-full { display: block; }
+  body:has(footer > .glass):not(:has(main > .overflow-y-auto)) .ls-gear { display: none; }
+  /* "add to queue" buttons in search results were desktop-only */
+  header .glass.absolute button.hidden { display: flex !important; opacity: 1 !important; }
+}
+/* short phones: drop the song title row so the lyrics keep some room */
+@media (max-width: 899px) and (orientation: portrait) and (max-height: 700px) {
+  footer > .glass > :nth-child(1) { display: none !important; }
+  main.fixed[class*="bottom-[120px]"] { bottom: calc(var(--b) + 376px) !important; }
+  html[data-full] main.fixed[class] { bottom: calc(var(--b) + 236px) !important; }
+  div:has(> .glass > [title="Playing via YouTube"]) { bottom: calc(var(--b) + 154px) !important; }
+  html[data-full] div:has(> .glass > [title="Playing via YouTube"]),
+  html[data-idle] div:has(> .glass > [title="Playing via YouTube"]) { bottom: calc(var(--b) + 8px) !important; }
+  html[data-idle] main.fixed[class*="bottom-[120px]"] { bottom: calc(var(--b) + 236px) !important; }
+}
+
+/* ---------- Settings sheet, smooth scrolling and light theme (phones) ---------- */
+@media (max-width: 899px), (pointer: coarse) and (max-height: 500px) {
+  header > div:last-child { padding-right: 100px !important; }
+  body:not(:has(footer > .glass)) header > div:last-child,
+  body:has(main > .overflow-y-auto) header > div:last-child { padding-right: 48px !important; }
+  .ls-phone button.ls-gear { width: 40px; padding: 0; justify-content: center; align-items: center; }
+  .ls-gear:not([hidden]) { display: flex; }
+  body:has(footer > .glass):not(:has(main > .overflow-y-auto)) .ls-phone button.ls-gear { display: none; }
+  .ls-shade { position: fixed; inset: 0; display: flex; align-items: flex-start; justify-content: center; }
+  .ls-sheet { width: min(100%, 440px); border-radius: 0 0 28px 28px; padding: calc(env(safe-area-inset-top, 0px) + 14px) 20px 18px; background: #1c1c1e; display: grid; gap: 16px; animation: ls-up .35s var(--ease-spring); }
+  @keyframes ls-up { from { transform: translateY(-100%); } }
+  .ls-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 16px; }
+  .ls-row h2 { font-size: 22px; font-weight: 800; }
+  .ls-seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.1); }
+  .ls-phone .ls-seg button[aria-pressed="true"] { background: #f5f5f7; color: #000; }
+  .ls-row input[type="checkbox"] { appearance: none; width: 51px; height: 31px; flex: none; border-radius: 99px; background: rgba(255,255,255,.2); position: relative; transition: background .2s; }
+  .ls-row input[type="checkbox"]::after { content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; transition: transform .2s var(--ease-spring); }
+  .ls-row input[type="checkbox"]:checked { background: #30d158; }
+  .ls-row input[type="checkbox"]:checked::after { transform: translateX(20px); }
+
+  * { -webkit-tap-highlight-color: transparent; }
+  .glass { box-shadow: 0 6px 18px rgba(0,0,0,.25) !important; }
+  main .overflow-x-auto { scroll-snap-type: x proximity; }
+  main .pb-0\.5 { display: none; } /* desktop arrow buttons: swipe instead */
+
+  /* light theme: flip the interface, then flip pictures back. The video is left alone. */
+  html[data-light], html[data-light] body { background: #fff; }
+  html[data-light] main,
+  html[data-light] footer.fixed,
+  html[data-light] body > :has(> canvas),
+  html[data-light] header .glass,
+  html[data-light] .ls-phone .glass { filter: invert(1) hue-rotate(180deg); }
+  html[data-light] main img,
+  html[data-light] footer img,
+  html[data-light] header .glass img { filter: invert(1) hue-rotate(180deg); }
+}
