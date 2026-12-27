@@ -212,3 +212,48 @@ select option { background: #1c1c1e; color: var(--foreground); }
     max-height: calc(100dvh - 140px) !important;
   }
 }
+
+/* ---------- Phone buttons: full screen lyrics and small video ---------- */
+.ls-phone { display: none; }
+
+@media (max-width: 899px), (pointer: coarse) and (max-height: 500px) {
+  .ls-phone {
+    display: flex; gap: 6px; position: fixed; z-index: 35;
+    top: calc(env(safe-area-inset-top, 0px) + 8px);
+    right: max(12px, env(safe-area-inset-right, 0px));
+  }
+  .ls-phone button { height: 40px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+  header > div:last-child { padding-right: 100px; }
+
+  html[data-full] header,
+  html[data-full] footer { display: none !important; }
+  html[data-full] main.fixed[class] {
+    top: calc(env(safe-area-inset-top, 0px) + 56px) !important;
+    left: var(--l) !important; right: var(--r) !important;
+  }
+  html[data-full] main * { text-align: center !important; justify-content: center !important; }
+}
+
+@media (max-width: 899px) and (orientation: portrait) {
+  html[data-full] main.fixed[class] { bottom: calc(var(--b) + 236px) !important; }
+  html[data-full] div:has(> .glass > [title="Playing via YouTube"]) { bottom: calc(var(--b) + 8px) !important; }
+}
+
+@media (pointer: coarse) and (max-height: 500px) and (orientation: landscape) {
+  html[data-full] main.fixed[class] { right: calc(var(--r) + 224px) !important; bottom: calc(var(--b) + 8px) !important; }
+  html[data-full] div:has(> .glass > [title="Playing via YouTube"]) { bottom: calc(var(--b) + 8px) !important; }
+}
+
+/* ---------- Phones: the control bar hides after 5 idle seconds ---------- */
+@media (max-width: 899px), (pointer: coarse) and (max-height: 500px) {
+  footer.fixed { transition: opacity 0.4s; }
+  html[data-idle] footer.fixed { opacity: 0; pointer-events: none; }
+}
+@media (max-width: 899px) and (orientation: portrait) {
+  html[data-idle] main.fixed[class*="bottom-[120px]"] { bottom: calc(var(--b) + 236px) !important; }
+  html[data-idle] div:has(> .glass > [title="Playing via YouTube"]) { bottom: calc(var(--b) + 8px) !important; }
+}
+@media (pointer: coarse) and (max-height: 500px) and (orientation: landscape) {
+  html[data-idle] main.fixed[class] { bottom: calc(var(--b) + 8px) !important; }
+  html[data-idle] div:has(> .glass > [title="Playing via YouTube"]) { bottom: calc(var(--b) + 8px) !important; }
+}
