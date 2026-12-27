@@ -328,3 +328,27 @@ select option { background: #1c1c1e; color: var(--foreground); }
   html[data-light] footer img,
   html[data-light] header .glass img { filter: invert(1) hue-rotate(180deg); }
 }
+
+/* ---------- Overlap, off-screen and stutter fixes (phones) ---------- */
+@media (max-width: 899px), (pointer: coarse) and (max-height: 500px) {
+  /* search results and queue: solid, so text behind never shows through */
+  header .glass.absolute,
+  header .glass.fixed { background: #1c1c1e !important; }
+  header, footer, main { max-width: 100vw; }
+  /* lyrics stay inside their own area */
+  main.fixed { overflow: hidden; contain: paint; }
+  main p, main h1, main h2, main h3 { overflow-wrap: anywhere; }
+  header > div:first-child > button { flex: none; white-space: nowrap; }
+  footer > .glass { max-width: 100%; overflow: hidden; }
+  /* less movement, smoother swiping */
+  .ls-drift, .ls-drift-inner { animation: none !important; }
+  main .overflow-x-auto { scroll-snap-type: none !important; -webkit-overflow-scrolling: touch; }
+  main .overflow-x-auto * { transition: none !important; }
+}
+/* Home in portrait: a short player bar, so the song lists get more room */
+@media (max-width: 899px) and (orientation: portrait) {
+  body:has(main > .overflow-y-auto) footer > .glass > :nth-child(1),
+  body:has(main > .overflow-y-auto) footer > .glass > :nth-child(n+4) { display: none !important; }
+  body:has(main > .overflow-y-auto) main.fixed[class*="bottom-[120px]"] { bottom: calc(var(--b) + 340px) !important; }
+  body:has(main > .overflow-y-auto) div:has(> .glass > [title="Playing via YouTube"]) { bottom: calc(var(--b) + 120px) !important; }
+}
